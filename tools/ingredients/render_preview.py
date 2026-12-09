@@ -13,7 +13,7 @@ F['newline_to_br']=lambda v: str(v).replace('\n','<br />\n')
 F['handleize']=lambda v: re.sub(r'[^a-z0-9]+','-',str(v).lower()).strip('-')
 F['t']=lambda v,*a,**k: str(v); F['date']=lambda v,fmt='': '2026'
 F['money']=F['money_without_trailing_zeros']=lambda v: '₹'+str(v)
-def defaults(sch): return {s['id']:(s.get('default') if s.get('type') in ('number','range','checkbox','product','video','image_picker','link_list') else s.get('default','')) for s in sch if 'id' in s}
+def defaults(sch): return {s['id']:({'links':[]} if s.get('type')=='link_list' else s.get('default') if s.get('type') in ('number','range','checkbox','product','video','image_picker') else s.get('default','')) for s in sch if 'id' in s}
 settings=defaults([s for g in json.load(open(ROOT+'/config/settings_schema.json')) for s in g.get('settings',[])])
 D=json.load(open(ROOT+'/tools/ingredients/ingredients.json'))
 V=lambda x: {'value':x}
